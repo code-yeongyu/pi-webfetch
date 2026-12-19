@@ -116,11 +116,11 @@ function parseWebfetchArgs(args: unknown): WebfetchArgs {
 	return webfetchArgs;
 }
 
-function isWebfetchProgressDetails(details: WebfetchRenderDetails | unknown): details is WebfetchProgressDetails {
+function isWebfetchProgressDetails(details: unknown): details is WebfetchProgressDetails {
 	return typeof details === "object" && details !== null && "phase" in details && details.phase === "fetching";
 }
 
-function isWebfetchDetails(details: WebfetchRenderDetails | unknown): details is WebfetchDetails {
+function isWebfetchDetails(details: unknown): details is WebfetchDetails {
 	return typeof details === "object" && details !== null && "status" in details && typeof details.status === "number";
 }
 

@@ -28,11 +28,11 @@ This package follows the pi extension structure used by [pi-lsp-client](https://
 
 ## Installation
 
-The package targets the [`pi`](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent) coding agent. Pi loads extensions from `~/.pi/agent/extensions/`, project `.pi/extensions/`, or via the `--extension` / `-e` CLI flag.
+The package targets the [`pi`](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent) coding agent. Use Node `^22.22.2 || ^24.15.0 || >=26.0.0`, as required by jsdom and w3c-xmlserializer. Pi loads extensions from `~/.pi/agent/extensions/`, project `.pi/extensions/`, or via the `--extension` / `-e` CLI flag.
 
 ```bash
 # 1. From npm (once published)
-pi install npm:@code-yeongyu/pi-webfetch
+pi install npm:pi-webfetch
 
 # 2. From git
 pi install git:github.com/code-yeongyu/pi-webfetch
@@ -71,6 +71,8 @@ HTML responses are converted when `format` is `markdown` or `text`. Non-HTML res
 
 ## Development
 
+Use Bun 1.5.0 for development. `bun run check` runs TypeScript 7.1.2, Bun's built-in type-aware linter and formatter, and regression fixtures for the lint rules. `bun run lint:fix` applies safe fixes and formats `src/**/*.ts` and `test/**/*.ts`.
+
 ```bash
 git clone https://github.com/code-yeongyu/pi-webfetch
 cd pi-webfetch
@@ -82,6 +84,10 @@ pi -e ./src/index.ts
 ```
 
 npm remains a supported consumer install (`npm install` / `npm ci` / `npm test`). The test suite uses vitest. Test descriptions follow `#given .. #when .. #then` style; bodies use plain `// given / // when / // then` comments. TypeScript is strict, Node-only, and uses ESM imports with `.js` suffixes.
+
+Keep `bun.lock` and `package-lock.json` in sync with direct dependencies. Pi packages are pinned for development but remain wildcard peers for date-versioned hosts. Do not override Pi's private copies of `typebox` or `undici` with the extension's versions.
+
+To check the npm payload without publishing, run `npm pack --dry-run --ignore-scripts --json | node scripts/check-pack.mjs`. The package ships the TypeScript extension and its runtime modules, manifest, README, changelog and license, not tests or development tooling.
 
 ## License
 
