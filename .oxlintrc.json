@@ -1,0 +1,107 @@
+{
+	"plugins": [
+		"typescript",
+		"unicorn",
+		"oxc"
+	],
+	"ignorePatterns": ["**/dist/**", "**/node_modules/**"],
+	"env": { "node": true },
+	"categories": {
+		"correctness": "error"
+	},
+	"rules": {
+		"accessor-pairs": "error",
+		"array-callback-return": "error",
+		"eqeqeq": ["error", "always", { "null": "ignore" }],
+		"no-array-constructor": "error",
+		"no-buffer-constructor": "error",
+		"no-case-declarations": "error",
+		"no-cond-assign": ["error", "always"],
+		"no-dupe-args": "error",
+		"no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
+		"no-else-return": "error",
+		"no-empty": "error",
+		"no-extend-native": "error",
+		"no-extra-label": "error",
+		"no-fallthrough": "error",
+		"no-inner-declarations": "error",
+		"no-label-var": "error",
+		"no-lone-blocks": "error",
+		"no-lonely-if": "error",
+		"no-multi-assign": "error",
+		"no-new-func": "error",
+		"no-new-wrappers": "error",
+		"no-proto": "error",
+		"no-prototype-builtins": "error",
+		"no-regex-spaces": "error",
+		"no-restricted-syntax": [
+			"error",
+			{ "selector": "TSEnumDeclaration", "message": "Use a literal union instead of an enum." },
+			{
+				"selector": ":not(ForOfStatement, ForInStatement) > VariableDeclaration[kind='let'] > VariableDeclarator[init=null] > Identifier:not([typeAnnotation])",
+				"message": "Give an uninitialized let binding an explicit type."
+			},
+			{
+				"selector": ":not(ExpressionStatement, ForStatement, ArrowFunctionExpression) > AssignmentExpression",
+				"message": "Move the assignment into its own statement."
+			}
+		],
+		"no-return-assign": ["error", "always"],
+		"no-script-url": "error",
+		"no-self-compare": "error",
+		"no-sequences": "error",
+		"no-template-curly-in-string": "error",
+		"no-throw-literal": "error",
+		"no-undef": "error",
+		"no-undef-init": "error",
+		"no-unexpected-multiline": "error",
+		"no-unneeded-ternary": "error",
+		"no-unsafe-negation": ["error", { "enforceForOrderingRelations": true }],
+		"no-unused-vars": ["error", { "args": "all", "argsIgnorePattern": "^_" }],
+		"no-useless-call": "error",
+		"no-useless-concat": "error",
+		"no-useless-return": "error",
+		"no-var": "error",
+		"oxc/approx-constant": "error",
+		"oxc/no-accumulating-spread": "error",
+		"prefer-const": "error",
+		"prefer-template": "error",
+		"typescript/ban-ts-comment": ["error", { "ts-expect-error": true }],
+		"typescript/consistent-type-exports": "error",
+		"typescript/consistent-type-imports": "error",
+		"typescript/no-empty-object-type": "error",
+		"typescript/no-explicit-any": "error",
+		"typescript/no-extraneous-class": "error",
+		"typescript/no-import-type-side-effects": "error",
+		"typescript/no-inferrable-types": "error",
+		"typescript/no-invalid-void-type": "error",
+		"typescript/no-misused-promises": "error",
+		"typescript/no-namespace": "error",
+		"typescript/no-non-null-assertion": "error",
+		"typescript/no-redeclare": "error",
+		"typescript/no-unnecessary-type-constraint": "error",
+		"typescript/no-unsafe-function-type": "error",
+		"typescript/no-use-before-define": ["error", { "functions": false, "typedefs": false }],
+		"typescript/no-useless-constructor": "error",
+		"typescript/prefer-optional-chain": "error",
+		"unicorn/no-array-for-each": "error",
+		"unicorn/no-static-only-class": "error",
+		"unicorn/no-useless-switch-case": "error",
+		"unicorn/no-zero-fractions": "error",
+		"unicorn/prefer-number-properties": "error",
+		"unicorn/prefer-node-protocol": "off",
+		"dot-notation": "off"
+	},
+	"overrides": [
+		{
+			"files": ["**/*.test.ts"],
+			"plugins": ["typescript", "unicorn", "oxc", "vitest"],
+			"rules": {
+				"vitest/no-disabled-tests": "error",
+				"vitest/no-focused-tests": "error",
+				"vitest/no-identical-title": "error",
+				"vitest/valid-expect": "error"
+			}
+		}
+	]
+}

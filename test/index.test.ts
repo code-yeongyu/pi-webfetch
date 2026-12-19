@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+
 import webfetchExtension, { isWebfetchEnabled } from "../src/index.js";
 
 const ENABLE_ENV = "PI_WEBFETCH";

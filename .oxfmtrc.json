@@ -1,0 +1,7 @@
+{
+	"useTabs": true,
+	"tabWidth": 3,
+	"printWidth": 120,
+	"sortImports": {},
+	"ignorePatterns": ["**/dist/**", "**/node_modules/**"]
+}

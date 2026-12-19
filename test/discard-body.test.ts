@@ -1,4 +1,5 @@
 import { Readable, type ReadableOptions } from "node:stream";
+
 import { describe, expect, it } from "vitest";
 
 import { discardBody } from "../src/webfetch/fetcher.js";
