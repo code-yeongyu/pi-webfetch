@@ -7,7 +7,7 @@ Conventions for human contributors and AI agents working on this repository.
 - Terse technical prose. No emojis in commits, issues, PR comments, or code.
 - TypeScript strict mode. No `any`, no `unknown` casts where avoidable, no `@ts-ignore`, no `@ts-expect-error`, no enums.
 - ESM modules with `.js` suffix in import paths (Node16 resolution).
-- Tabs for indentation. Double quotes for strings (matches biome config).
+- Tabs for indentation. Double quotes for strings (matches Bun lint/fmt config).
 - Tests use vitest with `#given .. #when .. #then` description style or plain `// given / // when / // then` body comments.
 
 ## Commands
@@ -16,7 +16,7 @@ Conventions for human contributors and AI agents working on this repository.
 - `npm install` / `npm ci` — supported consumer install paths.
 - `bun run test` / `npm test` — run vitest test suite once.
 - `bun run typecheck` — strict TypeScript check (no emit).
-- `bun run check` — type check + biome.
+- `bun run check` — type check + Bun lint/fmt.
 - `pi -e ./src/index.ts` — load the extension into a local pi session for manual smoke testing.
 
 ## Constraints
